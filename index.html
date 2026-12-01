@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltbush Roasters</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: split hero (pitch + live box builder), then roasts, a real 3-step process, FAQ, signup. */
+:root{
+  --bg:#eef1ee; --surface:#ffffff; --fg:#14201a; --muted:#56665c; --line:#d5ddd6;
+  --accent:#1f6b4f; --accent-fg:#ffffff; --wattle:#e2a826; --wattle-fg:#2a1f00;
+  --font-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1612; --surface:#16211b; --fg:#e8efe9; --muted:#9db0a4; --line:#27372d;
+  --accent:#5fc79c; --accent-fg:#06150e; --wattle:#e8b43a; --wattle-fg:#2a1f00; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1612; --surface:#16211b; --fg:#e8efe9; --muted:#9db0a4; --line:#27372d;
+  --accent:#5fc79c; --accent-fg:#06150e; --wattle:#e8b43a; --wattle-fg:#2a1f00; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wattle);outline-offset:2px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.logo{font-family:var(--font-display);font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.navlinks{display:flex;gap:20px;font-size:.95rem}
+.navlinks a{text-decoration:none;color:var(--muted)}
+.navlinks a:hover{color:var(--fg)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-block:32px 64px}
+.hero-copy{display:flex;flex-direction:column;gap:20px;min-width:0}
+.hero-copy p.lead{font-size:1.15rem;color:var(--muted);max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem;color:var(--muted)}
+.facts b{color:var(--fg)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+.builder{display:flex;flex-direction:column;gap:18px;box-shadow:0 12px 40px -18px rgba(20,32,26,.35)}
+.seg-label{font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;font-size:.92rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.total{display:flex;justify-content:space-between;align-items:end;gap:12px;border-top:1px dashed var(--line);padding-top:16px}
+.total .price{font-family:var(--font-display);font-size:2.2rem;font-weight:800;line-height:1}
+.total small{color:var(--muted);display:block}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px 20px;background:var(--wattle);color:var(--wattle-fg);cursor:pointer}
+.btn:hover{filter:brightness(1.05)}
+.note{font-size:.85rem;color:var(--muted)}
+section{padding-block:56px}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;max-width:60ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.roast{display:flex;flex-direction:column;gap:12px}
+.roast .tag{align-self:flex-start;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.meter{display:flex;gap:4px;align-items:center;font-size:.8rem;color:var(--muted)}
+.meter i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{border-top:3px solid var(--accent);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.step b{font-family:var(--font-display);font-size:1.1rem}
+.step span{color:var(--muted)}
+.faq{display:flex;flex-direction:column;max-width:760px}
+.faq button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line);font-weight:700}
+.faq button:focus-visible{outline:3px solid var(--wattle);outline-offset:2px}
+.faq .ans{color:var(--muted);padding-bottom:18px;max-width:62ch}
+.signup{background:var(--accent);color:var(--accent-fg);border-radius:18px;padding:36px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+.signup form{display:flex;gap:8px;flex-wrap:wrap}
+.signup input{flex:1 1 200px;min-width:0;font:inherit;padding:13px 14px;border-radius:10px;border:0;background:var(--surface);color:var(--fg)}
+.signup .btn{background:var(--wattle)}
+footer{padding-block:32px 48px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:820px){
+  .hero,.signup{grid-template-columns:1fr}
+  .grid3,.steps{grid-template-columns:1fr}
+  .navlinks{display:none}
+  .signup{padding:24px}
+}
+@media (prefers-reduced-motion:no-preference){.seg button,.btn{transition:background .15s,filter .15s}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const {useState}=React; const h=React.createElement;
+const aud=n=>n.toLocaleString('en-AU',{style:'currency',currency:'AUD',minimumFractionDigits:2});
+
+const ROASTS=[
+  {name:'Bunya Blend',style:'Espresso',roast:4,notes:'Dark chocolate, roasted hazelnut, a little treacle.',price:{250:18,1000:58}},
+  {name:'Mooloolah Filter',style:'Filter',roast:2,notes:'Stonefruit, black tea, clean finish. Washed Ethiopian.',price:{250:21,1000:68}},
+  {name:'Night Market',style:'Both',roast:3,notes:'Brown sugar, orange peel, cacao nib. Works in milk or black.',price:{250:19,1000:62}}
+];
+const FREQS=[{v:'once',l:'One-off',d:0},{v:'monthly',l:'Monthly (5% off)',d:.05},{v:'fortnightly',l:'Fortnightly (10% off)',d:.1}];
+
+function Seg({label,options,value,onChange}){
+  return h('div',null,
+    h('div',{className:'seg-label'},label),
+    h('div',{className:'seg',role:'group','aria-label':label},
+      options.map(o=>h('button',{key:o.v,type:'button','aria-pressed':String(o.v===value),onClick:()=>onChange(o.v)},o.l))));
+}
+function Beans(){
+  return h('svg',{width:28,height:28,viewBox:'0 0 28 28','aria-hidden':'true'},
+    h('ellipse',{cx:14,cy:14,rx:9,ry:12,fill:'var(--accent)',transform:'rotate(30 14 14)'}),
+    h('path',{d:'M9 6c4 3-3 7 1 10s-1 5 2 7',stroke:'var(--bg)',strokeWidth:2,fill:'none',strokeLinecap:'round'}));
+}
+function BoxBuilder(){
+  const [ri,setRi]=useState(0),[size,setSize]=useState('250'),[freq,setFreq]=useState('fortnightly'),[added,setAdded]=useState(false);
+  const r=ROASTS[ri], f=FREQS.find(x=>x.v===freq);
+  const base=r.price[size], price=base*(1-f.d), ship=price>=40?0:9;
+  const change=fn=>v=>{fn(v);setAdded(false)};
+  return h('div',{className:'card builder'},
+    h('h2',{style:{fontSize:'1.4rem'}},'Build your first box'),
+    h(Seg,{label:'Roast',value:String(ri),onChange:change(v=>setRi(+v)),options:ROASTS.map((x,i)=>({v:String(i),l:x.name}))}),
+    h(Seg,{label:'Bag size',value:size,onChange:change(setSize),options:[{v:'250',l:'250 g'},{v:'1000',l:'1 kg'}]}),
+    h(Seg,{label:'Delivery',value:freq,onChange:change(setFreq),options:FREQS}),
+    h('p',{className:'note'},r.notes),
+    h('div',{className:'total'},
+      h('div',null,h('div',{className:'price'},aud(price)),h('small',null,ship===0?'Free shipping':aud(ship)+' shipping · free over $40')),
+      h('button',{className:'btn',type:'button',onClick:()=>setAdded(true)},added?'Added to box':'Start my box')),
+    added&&h('p',{className:'note',role:'status'},'Demo only: this concept page does not take orders.'));
+}
+function Roasts(){
+  return h('section',{id:'roasts'},h('div',{className:'wrap'},
+    h('div',{className:'sec-head'},h('span',{className:'eyebrow'},'This month'),h('h2',null,'Three roasts, nothing filler')),
+    h('div',{className:'grid3'},ROASTS.map(r=>h('article',{className:'card roast',key:r.name},
+      h('span',{className:'tag'},r.style),
+      h('h3',null,r.name),
+      h('p',{className:'note'},r.notes),
+      h('div',{className:'meter','aria-label':'Roast level '+r.roast+' of 5'},'Roast ',[1,2,3,4,5].map(n=>h('i',{key:n,className:n<=r.roast?'on':''}))),
+      h('p',null,h('b',null,aud(r.price[250])),h('span',{className:'note'},' / 250 g'))
+    )))));
+}
+function Steps(){
+  const s=[['Monday','We roast to order','Beans go into the drum the day your box is due, never from stock.'],['Tuesday','Posted fresh','Packed with a one-way valve and sent Australia Post Express.'],['Thursday','Rested and ready','Most addresses on the east coast get their bag by Thursday.']];
+  return h('section',null,h('div',{className:'wrap'},
+    h('div',{className:'sec-head'},h('span',{className:'eyebrow'},'Roast week'),h('h2',null,'Roasted Monday, on your bench by Thursday')),
+    h('div',{className:'steps'},s.map(x=>h('div',{className:'step',key:x[0]},h('span',{className:'eyebrow'},x[0]),h('b',null,x[1]),h('span',null,x[2]))))));
+}
+function Faq(){
+  const q=[['Can I skip or pause a delivery?','Yes. Skip a box, change roast or pause any time up to the Friday before roasting. No fee.'],['Do you grind the beans?','Whole bean by default. Choose plunger, espresso or filter grind at checkout and we grind just before packing.'],['How long do the beans stay fresh?','Best within four weeks of the roast date printed on the bag. Keep the bag sealed and out of the sun.'],['Where do you ship?','Anywhere in Australia. Brisbane metro orders go out by courier and usually arrive next day.']];
+  const [open,setOpen]=useState(0);
+  return h('section',{id:'faq'},h('div',{className:'wrap'},
+    h('div',{className:'sec-head'},h('span',{className:'eyebrow'},'Questions'),h('h2',null,'Before you subscribe')),
+    h('div',{className:'faq'},q.map((x,i)=>h('div',{key:i},
+      h('button',{type:'button','aria-expanded':String(open===i),onClick:()=>setOpen(open===i?-1:i)},x[0],h('span',{'aria-hidden':'true'},open===i?'−':'+')),
+      open===i&&h('p',{className:'ans'},x[1]))))));
+}
+function Signup(){
+  const [email,setEmail]=useState(''),[done,setDone]=useState(false);
+  const ok=/^\S+@\S+\.\S+$/.test(email);
+  return h('div',{className:'wrap'},h('div',{className:'signup'},
+    h('div',null,h('h2',null,'Get roast-day updates'),h('p',{style:{marginTop:8,opacity:.9}},'One email on the first Monday of the month. New roasts, nothing else.')),
+    h('form',{onSubmit:e=>{e.preventDefault();if(ok)setDone(true)}},
+      h('input',{id:'email',type:'email',placeholder:'you@example.com','aria-label':'Email address',value:email,onChange:e=>{setEmail(e.target.value);setDone(false)}}),
+      h('button',{className:'btn',type:'submit',disabled:!ok,style:ok?null:{opacity:.6,cursor:'not-allowed'}},'Subscribe'),
+      done&&h('p',{role:'status',style:{width:'100%'}},'Thanks. This is a demo form, so nothing was sent.'))));
+}
+function App(){
+  return h('div',null,
+    h('div',{className:'wrap'},
+      h('nav',null,h('div',{className:'logo'},h(Beans),'Saltbush Roasters'),
+        h('div',{className:'navlinks'},h('a',{href:'#roasts'},'Roasts'),h('a',{href:'#faq'},'FAQ'))),
+      h('header',{className:'hero'},
+        h('div',{className:'hero-copy'},
+          h('span',{className:'eyebrow'},'Small-batch coffee · West End, Brisbane'),
+          h('h1',null,'Coffee roasted Monday, posted Tuesday.'),
+          h('p',{className:'lead'},'Specialty beans roasted to order in 5 kg batches and sent while they are still at their best. Skip, swap or pause whenever you like.'),
+          h('div',{className:'facts'},h('span',null,h('b',null,'5 kg'),' batches'),h('span',null,h('b',null,'48 h'),' roast to post'),h('span',null,h('b',null,'$0'),' to pause'))),
+        h(BoxBuilder))),
+    h(Roasts),h(Steps),h(Faq),h(Signup),
+    h('div',{className:'wrap'},h('footer',null,h('span',null,'Saltbush Roasters is a fictional brand. Concept page built in React.'),h('span',null,'© 2026'))));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
